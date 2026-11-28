@@ -1,3 +1,7 @@
+saba 2026.11.28
+===========================================================
+* [refactor] Rename a local variable named like a deprecated Dotclear global (false positive of compatibility checks)
+
 saba 2026.11.18
 ===========================================================
 * [fix] Only change the search of the visitor (search and 404 pages), and only for entries and pages
