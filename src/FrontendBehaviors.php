@@ -47,9 +47,9 @@ class FrontendBehaviors
 
         if (1 < strlen($q)) {
             # pagintaion
-            $_page_number = App::frontend()->getPageNumber();
-            if ($_page_number < 1) {
-                $_page_number = 1;
+            $page_number = App::frontend()->getPageNumber();
+            if ($page_number < 1) {
+                $page_number = 1;
             }
             $limit = App::frontend()->context()->__get('nb_entry_per_page');
             $limit = is_numeric($limit) ? (int) $limit : 10;
@@ -59,7 +59,7 @@ class FrontendBehaviors
              * @var ArrayObject<string, mixed>
              */
             $params = new ArrayObject([
-                'limit'  => [(($_page_number - 1) * $limit), $limit],
+                'limit'  => [(($page_number - 1) * $limit), $limit],
                 'search' => rawurldecode($q),
             ]);
 
